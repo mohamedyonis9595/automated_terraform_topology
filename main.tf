@@ -1,4 +1,3 @@
-# ☁️ CLOUD PROVIDER SPECIFICATION
 terraform {
   required_providers {
     azurerm = {
@@ -12,13 +11,11 @@ provider "azurerm" {
   features {}
 }
 
-# 🏢 THE CORE RESOURCE GROUP (The physical data center boundary)
 resource "azurerm_resource_group" "network_rg" {
   name     = "production_infrastructure_rg"
   location = "East US"
 }
 
-# 🌐 THE VIRTUAL NETWORK MATRIX (VNet)
 resource "azurerm_virtual_network" "public_vnet" {
   name                = "production_public_vnet"
   address_space       = ["10.0.0.0/16"]
@@ -26,7 +23,6 @@ resource "azurerm_virtual_network" "public_vnet" {
   resource_group_name = azurerm_resource_group.network_rg.name
 }
 
-# 📍 THE FRONTEND PUBLIC SUBNET ZONE
 resource "azurerm_subnet" "frontend_subnet" {
   name                 = "frontend_public_subnet"
   resource_group_name  = azurerm_resource_group.network_rg.name

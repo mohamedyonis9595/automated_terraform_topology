@@ -1,2 +1,1 @@
 # Automated Terraform Topology
-An Infrastructure as Code (IaC) deployment script using HashiCorp Terraform to automatically provision an isolated virtual network architecture and frontend public subnet zone.
